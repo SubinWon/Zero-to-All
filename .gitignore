@@ -3,3 +3,5 @@ node_modules/
 .next/
 out/
 backend/.venv/
+backend/_pycache__/
+*.pyc
