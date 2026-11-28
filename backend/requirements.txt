@@ -2,7 +2,7 @@ agent-detector==2.0.0
 annotated-doc==0.0.6
 annotated-types==0.8.0
 anyio==4.16.0
--e git+ssh://git@github.com/SubinWon/Zero-to-All.git@728133337e1764d5ce4679d05ebff7f734783a1a#egg=backend
+-e git+ssh://git@github.com/SubinWon/Zero-to-All.git@5d08ec26f74fd38174c2a7f45d01a299a5d4627a#egg=backend
 certifi==2026.10.23
 charset-normalizer==3.5.2
 click==8.5.1
@@ -40,6 +40,7 @@ pydantic-extra-types==2.11.1
 pydantic-settings==2.16.3
 pydantic_core==2.50.4
 Pygments==2.21.0
+pypinyin==0.55.0
 python-dotenv==1.2.4
 python-multipart==0.0.33
 PyYAML==6.0.3
@@ -49,6 +50,7 @@ rich-toolkit==0.20.6
 rignore==0.8.1
 sentry-sdk==2.75.0
 shellingham==1.5.4
+snownlp==0.12.3
 starlette==1.10.0
 truststore==0.10.5
 typer==0.29.1
