@@ -34,6 +34,14 @@ progress = {
     "heroSubtitle": "记录这个网站的开发进度",
     "entries": [
         {
+            "date": "2026-11-28",
+            "title": "正式实现分析功能",
+            "changes": [
+                "使用 SnowNLP 计算情绪分数，并用 pypinyin 生成拼音",
+                "后端新增 /api/analyze 接口，接收文本并返回分析结果",
+            ],
+        },
+        {
             "date": "2026-11-17",
             "title": "开发进度数据后端化",
             "changes": [
