@@ -39,6 +39,14 @@ progress = {
     "heroSubtitle": "记录这个网站的开发进度",
     "entries": [
         {
+            "date": "2026-12-05",
+            "title": "建立数据库",
+            "changes": [
+                "使用 python 创建 SQLite 数据库，并初步管理分析记录",
+                "页面新增查询分析记录，支持按时间倒序最近 N=5 条",
+            ],
+        },
+        {
             "date": "2026-11-17",
             "title": "开发进度数据后端化",
             "changes": [
