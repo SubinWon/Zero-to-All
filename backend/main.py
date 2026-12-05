@@ -5,7 +5,9 @@ from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
 from datetime import datetime, timezone
 
-from storage import save_record, get_history
+from storage import init_db, save_record, get_history
+
+init_db()  # ← 启动时初始化数据库（如果不存在就创建）
 
 app = FastAPI()
 app.add_middleware(

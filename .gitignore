@@ -11,4 +11,4 @@ backend/_pycache__/
 
 .env*
 
-backend/history.json
+backend/*.db
