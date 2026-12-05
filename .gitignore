@@ -10,3 +10,5 @@ backend/_pycache__/
 *.pyc
 
 .env*
+
+backend/history.json

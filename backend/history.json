@@ -40,5 +40,12 @@
     "label": "偏积极",
     "pinyin": "shù jù kù shì zài  20  shì jì  60  nián dài mò fā zhǎn qǐ lái de yī xiàng zhòng yào jì shù",
     "created_at": "2026-11-28T13:34:39+00:00"
+  },
+  {
+    "text": "明天会更好",
+    "score": 0.56,
+    "label": "中性",
+    "pinyin": "míng tiān huì gèng hǎo",
+    "created_at": "2026-12-05T12:44:14+00:00"
   }
 ]
