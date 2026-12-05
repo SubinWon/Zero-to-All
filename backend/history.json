@@ -1,0 +1,44 @@
+[
+  {
+    "text": "问题出在哪",
+    "score": 0.56,
+    "label": "中性",
+    "pinyin": "wèn tí chū zài nǎ",
+    "created_at": "2026-11-28T13:30:40+00:00"
+  },
+  {
+    "text": "往返回里加字段，不破坏约定（老调用方不认识它、当它不存在就好）；改名和删除才是破坏。所以\"加\"是安全的演化，前端照旧零改动。",
+    "score": 0.06,
+    "label": "偏消极",
+    "pinyin": "wǎng fǎn huí lǐ jiā zì duàn ， bù pò huài yuē dìng （ lǎo diào yòng fāng bù rèn shí tā 、 dāng tā bù cún zài jiù hǎo ）； gǎi míng hé shān chú cái shì pò huài 。 suǒ yǐ \" jiā \" shì ān quán de yǎn huà ， qián duān zhào jiù líng gǎi dòng 。",
+    "created_at": "2026-11-28T13:30:52+00:00"
+  },
+  {
+    "text": "顺序反了。 文件是一条条往后追加的，老的排前、新的排后；可我们翻历史，总想先看最近的。",
+    "score": 0.61,
+    "label": "偏积极",
+    "pinyin": "shùn xù fǎn le 。  wén jiàn shì yī tiáo tiáo wǎng hòu zhuī jiā de ， lǎo de pái qián 、 xīn de pái hòu ； kě wǒ men fān lì shǐ ， zǒng xiǎng xiān kàn zuì jìn de 。",
+    "created_at": "2026-11-28T13:34:03+00:00"
+  },
+  {
+    "text": "见证持久化，再看清读写时发生了什么",
+    "score": 0.96,
+    "label": "偏积极",
+    "pinyin": "jiàn zhèng chí jiǔ huà ， zài kàn qīng dú xiě shí fā shēng le shén me",
+    "created_at": "2026-11-28T13:34:14+00:00"
+  },
+  {
+    "text": "我们的每一次分析，白纸黑字躺在这里",
+    "score": 0.82,
+    "label": "偏积极",
+    "pinyin": "wǒ men de měi yī cì fēn xī ， bái zhǐ hēi zì tǎng zài zhè lǐ",
+    "created_at": "2026-11-28T13:34:23+00:00"
+  },
+  {
+    "text": "数据库是在 20 世纪 60 年代末发展起来的一项重要技术",
+    "score": 0.86,
+    "label": "偏积极",
+    "pinyin": "shù jù kù shì zài  20  shì jì  60  nián dài mò fā zhǎn qǐ lái de yī xiàng zhòng yào jì shù",
+    "created_at": "2026-11-28T13:34:39+00:00"
+  }
+]
