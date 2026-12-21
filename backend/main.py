@@ -8,12 +8,17 @@ from datetime import datetime, timezone
 
 from storage import init_db, save_record, get_history
 
+import os
+from dotenv import load_dotenv
+load_dotenv()                        # ← 读同目录下的 .env
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS").split(",")
+
 init_db()  # ← 启动时初始化数据库（如果不存在就创建）
 
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
     allow_credentials=True,          # ← 新增：允许跨源请求带上 cookie
@@ -31,7 +36,7 @@ def get_session_id(request: Request, response: Response) -> str:
     return sid
 
 profile = {
-    "heroTitle": "关于我(B)",
+    "heroTitle": "关于我",
     "heroSubtitle": "项目，创意，灵感，心得，我的作品",
     "featuredWork": {
         "kicker": "作品",

@@ -10,5 +10,6 @@ backend/_pycache__/
 *.pyc
 
 .env*
+!.env.example
 
 backend/*.db
