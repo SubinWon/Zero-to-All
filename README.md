@@ -1,124 +1,109 @@
-# Zero to Tech
+# 文字实验室
 
-个人站点：项目、创意、灵感、心得与作品。
+一个中文文本分析小工具：输入一段话，给出情感倾向评分和全文拼音，
+并把每次分析的结果存下来，各人只看得到自己的那一份。
+
+零到全栈课程的贯穿项目。
 
 ## 技术栈
 
-- **Next.js 16**（App Router，静态导出）
-- **React 19**
-- **FastAPI**（Python）：后端接口在 `backend/main.py`
-- **anime.js 4**：卡片入场动画、结果区数字滚动
-- **原生 CSS**：9 个全局样式文件，无 CSS 框架
+- 前端：Next.js（静态导出）＋ React
+- 后端：FastAPI ＋ uvicorn
+- 分析：snownlp（情感）、pypinyin（注音）
+- 存储：SQLite
+- 线上：Nginx
 
-## 开发
+## 本地跑起来
+
+需要：Node.js 18+、Python 3.10+
+
+**后端**
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # 按下面「配置说明」填好
+fastapi dev                   # → http://localhost:8000
+```
+
+**前端**（另开一个终端）
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local    # 按下面「配置说明」填好
+npm run dev                   # → http://localhost:3000
 ```
 
-打开 <http://localhost:3000>。
+## 部署到服务器
 
-## 后端
+前提：服务器上已装好 Python 3.10+、Node.js 18+ 和 Nginx，
+且 Nginx 的站点根目录已指向本项目的 `out/`、监听 80 端口。
 
-后端使用 FastAPI，代码在 `backend/main.py`，默认运行在 <http://localhost:8000>。
-
-本地已带 `backend/.venv`，直接启动（在 `backend/` 目录下）：
+**1. 拉取代码**
 
 ```bash
-.venv/Scripts/python -m uvicorn main:app --reload --port 8000
+cd ~/zero-to-tech
+git pull
 ```
 
-macOS / Linux 用 `.venv/bin/python`。在新机器上首次使用需先安装依赖（`pip install fastapi uvicorn`）；不要照抄 `requirements.txt`，该文件里混有不可移植的 `-e git+ssh://...` 行。
-
-接口：
-
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| `GET` | `/api/profile` | 首页数据 |
-| `GET` | `/api/progress` | 开发进度数据 |
-| `POST` | `/api/analyze` | 文字实验室分析 |
-
-前端通过 `.env.local` 里的地址访问后端（该文件不入库，需本地创建）：
+**2. 前端：装依赖、写配置、构建**
 
 ```bash
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+npm install
+cp .env.example .env.production   # 按下面「配置说明」填好
+npm run build                     # 产物进 out/，由 Nginx 提供服务
 ```
 
-改完 `.env.local` 要重启 `npm run dev`；静态导出时这个值会被编译进 JS，所以 `npm run build` 前也要确保它在。
-
-后端 CORS 目前只允许 `http://localhost:3000`。用 `127.0.0.1:3000` 或 `npm run preview` 的 4173 端口打开时，浏览器会拦下请求，页面自动退回 `site.js` 的打底数据。
-
-## 构建与部署
+**3. 后端：建环境、装依赖、写配置**
 
 ```bash
-npm run build
+cd backend
+python3 -m venv --prompt=zero-to-tech .venv   # 首次部署才需要
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env              # 按下面「配置说明」填好
 ```
 
-`next.config.mjs` 里启用了 `output: "export"`，构建产物是纯静态站点，位于 `out/`。把整个 `out/` 目录上传到静态服务器（如 Nginx）即可，不需要 Node 运行环境。
-
-本地预览构建产物：
+**4. 后端：在后台跑起来**
 
 ```bash
-npm run preview   # http://localhost:4173
+nohup .venv/bin/fastapi run > backend.log 2>&1 &
 ```
 
-Nginx 参考配置：
+`fastapi run` 是生产模式，监听 `0.0.0.0:8000`；`nohup ... &` 让它在
+SSH 断开后继续运行，日志写进 `backend.log`。
 
-```nginx
-root /var/www/zero-to-all/out;
-index index.html;
+查看日志、停止服务：
 
-location /_next/static/ {
-  add_header Cache-Control "public, max-age=31536000, immutable";
-  try_files $uri =404;
-}
-
-location / {
-  try_files $uri $uri/ $uri.html /404.html;
-}
+```bash
+tail -f backend.log           # 看日志
+ps aux | grep fastapi         # 找到进程号
+kill 进程号                    # 停掉
 ```
 
-每次部署请整体替换 `out/`，避免残留旧的哈希资源。
+**5. 放行 8000 端口**
 
-## 目录结构
+去云平台控制台的安全组 / 防火墙，放行 8000 端口（80 端口应该已经放行）。
 
-```text
-app/                 页面与路由（文件夹即路由）
-  layout.jsx         全站骨架：开发提示 + 备案页脚 + 全局样式
-  page.jsx           /
-  text-lab/page.jsx  /text-lab/
-  progress/page.jsx  /progress/
-components/          可复用组件
-css/                 全局样式（responsive.css 必须最后导入）
-data/site.js         页面文案、备案信息、开发进度的静态兜底
-backend/main.py      FastAPI 后端：profile / progress / analyze 三个接口
-img/                 静态图片
-next.config.mjs      静态导出配置
-```
+**6. 验证**
 
-## 页面
+浏览器访问 `http://服务器IP`，打开文字实验室做一次分析，再看历史记录。
+换一个浏览器（或无痕窗口）再试一次，两边的历史记录应该是互相看不到的。
 
-| 路径 | 说明 |
-| --- | --- |
-| `/` | 个人主页 |
-| `/text-lab/` | 文字实验室 |
-| `/progress/` | 开发进度时间线 |
+## 配置说明
 
-开启 `trailingSlash` 后，子页面地址统一带结尾斜杠。
+配置文件不进 Git，请照着 `.env.example` 自己建一份。
 
-## 内容维护
+**前端**：开发用 `.env.local`，生产构建用 `.env.production`
 
-网站上的文案、作品信息、备案链接和开发进度都集中在 `data/site.js`：
+| 键 | 说明 | 本地 | 线上 |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | 后端接口地址 | `http://localhost:8000` | `http://服务器IP:8000` |
 
-- `home`：首页内容
-- `textLab`：文字实验室标题
-- `siteNotice`：顶部开发提示
-- `siteFooter`：备案图标文案与链接
-- `progress`：开发进度记录（最新在上）
+**后端**：`backend/.env`
 
-改内容只需要动这一个文件，组件代码不用碰。
-
-注意：`home` 和 `progress` 在后端 `backend/main.py` 里也各有一份（fetch 成功时以后端为准）。改这两块内容时两边要同步，否则页面会显示后端覆盖后的版本。
-
-## 前端完成
+| 键 | 说明 | 本地 | 线上 |
+| --- | --- | --- | --- |
+| `ALLOWED_ORIGINS` | 允许跨源访问的前端地址，多个用逗号隔开 | `http://localhost:3000` | `http://服务器IP`（不带端口） |
