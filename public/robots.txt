@@ -1,0 +1,21 @@
+
+# 禁止所有爬虫访问 /api/ 下的接口
+User-agent: *
+Disallow: /api/
+
+# 严厉拒绝 ClaudeBot 读取网站任何内容
+User-agent: ClaudeBot
+Disallow: /
+
+# 同时拒绝 Anthropic 相关的 AI 爬虫
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
